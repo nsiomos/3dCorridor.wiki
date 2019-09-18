@@ -16,7 +16,7 @@
 * Acc/Deceleration is stopped when the accelerometer reaches min (0%).
 
 ## Applying acceleration motion
-![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20motion.drawio-Applying%20acceleration.png)
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Applying%20acceleration.png)
 * In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate portion of the forward motion is being applied at the beginning to a configuratbe given extent by both and it gradually changes, till at the end (accelerometer is at min) all acceleration motion is being applied by the level mover.
 * During acceleration reset, the accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being again applied by both to the given extent as it was at the beginning of the acc/deceleration.
 
