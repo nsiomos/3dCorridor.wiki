@@ -21,7 +21,7 @@
 * Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 
 # Acc/Deceleration computation
-* Acc/Deceleration computation happens the translate vector computation phase.
+* Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
 * Differing computation depending on acceleration direction:
   * For acceleration the current acceleration factor is accelerate factor.
   * For deceleration the current acceleration factor is inverted, 1 / accelerate factor.
