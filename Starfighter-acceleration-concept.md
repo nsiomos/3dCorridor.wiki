@@ -15,10 +15,15 @@
 * Acc/Deceleration can only be started when the accelerometer is at max (100%).
 * Acc/Deceleration is stopped when the accelerometer reaches min (0%).
 
+## Applying acceleration motion
+* In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate portion of the forward motion is being applied at the beginning to a configuratbe given extent by both and it gradually changes, till at the end (accelerometer is at min) all acceleration motion is being applied by the level mover.
+* During acceleration reset, the accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being again applied by both to the given extent as it was at the beginning of the acc/deceleration.
+
 # Definitions
 * Acceleration state: Current acceleration state of the starfighter. One of "None", "Accelerating", "AccelerateReset".
 * Accelerate factor: Scale of base speed (throttle) when acceleration is at max.
 * Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
+* Starfighter to level mover portion of acceleration: What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
 
 # Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
@@ -32,3 +37,5 @@
 # Acceleration Reset computation
 
 # Applying acceleration to / on top of the standard motion
+* Acc/Deceleration as well as acceleration reset are being applied by scaling the translate vector.
+* 
