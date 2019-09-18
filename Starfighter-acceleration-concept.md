@@ -22,10 +22,10 @@
 
 # Acc/Deceleration computation
 * Differeing computation depending on acceleration direction:
-* * For acceleration the acceleration factor is accelerate factor.
-* * For deceleration the acceleration factor is inverted, 1 / accelerate factor.
+  * For acceleration the acceleration factor is accelerate factor.
+  * For deceleration the acceleration factor is inverted, 1 / accelerate factor.
 * The accelerate key axis is interpreted as 0 => accelerate factor = 1, 1 => accelerate factor = max.
-* * accelerate factor is Lerp-ed by accelerate key axis.
+  * accelerate factor is Lerp-ed by accelerate key axis.
 
 
 # Acceleration Reset computation
