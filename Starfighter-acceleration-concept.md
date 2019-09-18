@@ -10,6 +10,6 @@
 * Acc/Deceleration can only be started when the accelerometer is at max (100%).
 * Acc/Deceleration is stopped when the accelerometer reaches min (0%).
 
-# Acceleration / Deceleration computation
+# Acc/Deceleration computation
 
 # Acceleration Reset computation
