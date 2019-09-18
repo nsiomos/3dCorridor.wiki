@@ -6,6 +6,8 @@
 * Accelerating and decelerating at the same time is not possible.
 * Releasing the keys stops acc/deceleration and starts reversion back to initial state.
 * Pressing opposite direction key (i.e. decelerate key when accelerating) stops acc/deceleration and starts reversion back to initial state.
+* Accelerate and decelerate keys are computed as axes, they softly increase intensity while being pressed.
+* The axis value increase is considered quick.
 
 ## Accelerometer
 * An accelerometer automatically fills over time up to 100% while not acc/decelerating. At game start it is full.
@@ -18,10 +20,12 @@
 * Accelerate factor: Scale of base speed (throttle) when acceleration is at max.
 * Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 
-# Acceleration state computation
-
 # Acc/Deceleration computation
+* Differeing computation depending on acceleration direction:
+* * For acceleration the acceleration factor is accelerate factor.
+* * For deceleration the acceleration factor is inverted, 1 / accelerate factor.
+* The accelerate key axis is interpreted as 0 => accelerate factor = 1, 1 => accelerate factor = max.
+* * accelerate factor is Lerp-ed by accelerate key axis.
 
-* 
 
 # Acceleration Reset computation
