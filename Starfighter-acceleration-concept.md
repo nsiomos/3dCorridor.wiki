@@ -35,6 +35,8 @@
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current acceleration factor. I.e. on a current acceleration factor of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 # Acceleration Reset computation
+* Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
+* 
 
 # Applying acceleration to / on top of the standard motion
 * Acc/Deceleration as well as acceleration reset are being applied by scaling the translate vector.
