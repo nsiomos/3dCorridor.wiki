@@ -21,11 +21,13 @@
 * Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 
 # Acc/Deceleration computation
-* Differeing computation depending on acceleration direction:
-  * For acceleration the acceleration factor is accelerate factor.
-  * For deceleration the acceleration factor is inverted, 1 / accelerate factor.
-* The accelerate key axis is interpreted as 0 => accelerate factor = 1, 1 => accelerate factor = max.
-  * accelerate factor is Lerp-ed by accelerate key axis.
-
+* Differing computation depending on acceleration direction:
+  * For acceleration the current acceleration factor is accelerate factor.
+  * For deceleration the current acceleration factor is inverted, 1 / accelerate factor.
+* The accelerate key axis is interpreted as 0 being no and 1 being max acceleration.
+  * Current accelerate factor is Lerp-ed by accelerate key axis: 0 => accelerate factor = 1, 1 => accelerate factor = max.
+* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current acceleration factor. I.e. On a current acceleration factor of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 # Acceleration Reset computation
+
+# Applying acceleration to / on top of the standard motion
