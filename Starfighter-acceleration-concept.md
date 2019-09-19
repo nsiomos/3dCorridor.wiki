@@ -22,7 +22,7 @@
 
 ### During acceleration reset
 * The accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being applied near completely by the starfighter.
-  * NOTE: Emphasis on [...] "near" completely by the starfighter, because we still need some motion so starfighter can fall back to its initial state.
+  * NOTE: Emphasis on [...] "near" completely by the starfighter, because we still need some motion so starfighter can fall back to its initial state. So, the starfighter to level mover ratio should be at max 0.9f during acceleration reset.
 * Since the starfighter actually needs to revert the motion done during acc/deceleration, it applies the starfighter portion of the acceleration in backwards direction and the levelmover compensates for that by applying starfighter portion of the acceleration twice in forward direction.
 
 # Definitions
