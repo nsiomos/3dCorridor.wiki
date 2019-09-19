@@ -1,8 +1,8 @@
 # Logic
 
 ## Control
-* Acc/Deceleration is started by holding pressed the "accelerate" key.
-* Similarly, deceleration is started by holding pressed the "decelerate" key.
+* Acc/Deceleration is started by holding pressed the `accelerate` key.
+* Similarly, deceleration is started by holding pressed the `decelerate` key.
 * Accelerating and decelerating at the same time is not possible.
 * Releasing the keys stops acc/deceleration and starts reversion back to initial state.
 * Pressing opposite direction key (i.e. decelerate key when accelerating) stops acc/deceleration and starts reversion back to initial state.
@@ -21,21 +21,23 @@
 
 ### During acc/deceleration
 ![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Applying%20acceleration.png)
-* In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate portion of the forward motion is being applied at the beginning to a configurable extent by both.
-* The division of accelerate portion applying gradually shifts, till at the end (accelerometer is at min) all acceleration motion is being applied by the level mover and none by the starfighter.
+* In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate vector, which is part of the forward motion, is being applied at the beginning to a configurable extent by both. Only the non-acceleration part of the forward motion is being applied by the level mover as usual.
+* The division of accelerate portion applying (i.e. how much of the acceleration vector is applied by the starfighter and how much by the level mover) gradually shifts:
+  * At acc/deceleration start (accelerometer is at max) it is determined by `initial starfighter to level mover ratio of acceleration` value. Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
+  * At the end (accelerometer is at min) all acceleration motion is being applied by the level mover and none by the starfighter.
 
 ### During acceleration reset
 * The accelerate vector is gradually being diminished down, till at the end (starfighter reaches initial position) it is near zero.
   * NOTE: Emphasis on [...] "near" zero, because we need to ensure some motion for starfighter to fall back to its initial position. Thus, acceleration vector should not drop below 0.1f of its max value.
-* The accelerate vector diminishing speed and, with it, the speed at which starfighter will be back to its initial position, is determined by the accelerate reset factor, which is relative to the accelerate factor.
+* The accelerate vector diminishing speed and, with it, the speed at which starfighter will be back to its initial position, is determined by the `accelerate reset factor`, which is relative to the `accelerate factor`.
 * The accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being applied completely by the starfighter.
 * Since the starfighter actually needs to revert the motion done during acc/deceleration, it applies the starfighter portion of the acceleration in _backwards_ direction and the level mover compensates for that by applying starfighter portion of the acceleration twice in forward direction.
 
 # Definitions
-* Acceleration state: Current acceleration state of the starfighter. One of "None", "Accelerating", "AccelerateReset".
-* Accelerate factor: Scale of base speed (throttle) when acceleration is at max.
-* Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
-* Initial starfighter to level mover portion of acceleration: What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover). Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
+* `Acceleration state`: Current acceleration state of the starfighter. One of `None`, `Accelerating`, `AccelerateReset`.
+* `Accelerate factor`: Scale of base speed (throttle) when acceleration is at max.
+* `Accelerate reset factor`: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
+* `Initial starfighter to level mover ratio of acceleration`: What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
 
 # Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
