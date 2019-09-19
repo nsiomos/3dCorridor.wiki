@@ -18,13 +18,15 @@
 ## Applying acceleration motion
 ![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Applying%20acceleration.png)
 * In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate portion of the forward motion is being applied at the beginning to a configuratbe given extent by both and it gradually changes, till at the end (accelerometer is at min) all acceleration motion is being applied by the level mover.
-* During acceleration reset, the accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being again applied by both to the given extent as it was at the beginning of the acc/deceleration.
+* During acceleration reset, the accelerate portion division is gradually being rewinded from being fully applied by the level mover at accelerometer min up to being applied near completely by the starfighter.
+  * NOTE: Emphasis on [...] "near" completely by the starfighter, because we still need some motion so starfighter can fall back to its initial state.
+* During acceleration reset, since the starfighter actually needs to revert the motion done during acc/deceleration, it applies the starfighter portion of the acceleration in backwards direction and the levelmover compensates for that by applying starfighter portion of the acceleration twice in forward direction.
 
 # Definitions
 * Acceleration state: Current acceleration state of the starfighter. One of "None", "Accelerating", "AccelerateReset".
 * Accelerate factor: Scale of base speed (throttle) when acceleration is at max.
 * Accelerate reset factor: Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
-* Starfighter to level mover portion of acceleration: What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
+* Initial starfighter to level mover portion of acceleration: What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover). Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
 
 # Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
