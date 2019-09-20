@@ -57,9 +57,12 @@
 
 ## Acceleration Reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
-* Acceleration direction is determined by sign of starfighter's local position z value:
-  * "local position z" value >= 0: acceleration direction is accelerating.
-  * "local position z" value < 0: acceleration direction is decelerating.
+* Acceleration reset direction is determined by sign of starfighter's local position z value:
+  * "local position z" value >= 0: acceleration reset direction is resetting acceleration.
+  * "local position z" value < 0: acceleration reset direction is resetting deceleration.
+* Differing computation depending on acceleration reset direction:
+  * For resetting acceleration the "forward translation scale factor" is (at max) "accelerate factor".
+  * For resetting deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
 * "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration.
   * Accelerometer = 0: "forward translation scale factor" = "accelerate factor".
   * Accelerometer = max / "accelerate reset factor": "forward translation scale factor" = 0.1f.
