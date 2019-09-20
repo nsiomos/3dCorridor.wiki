@@ -16,8 +16,7 @@
 * Acc/Deceleration is stopped when the accelerometer reaches min (0%).
 
 ## Applying acceleration motion
-![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Translation%20applied%20by%20level%20mover%20and%20starfighter.png)
-![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20applied%20complete%20analysis.png)
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Translation%20applied%20by%20level%20mover%20and%20starfighter.png) ![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20applied%20complete%20analysis.png)
 * As with motion and rotation, starfighter publishes changes to its position as events, and the active objects interested in these changes (for acceleration, it is the level mover) will subscribe.
 * The position changed event will be enriched by acceleration related information, so subscribers can carry on their task in a straight-forward manner.
 
