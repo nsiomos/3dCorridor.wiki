@@ -16,17 +16,20 @@
 * Acc/Deceleration is stopped when the accelerometer reaches min (0%).
 
 ## Applying acceleration motion
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Translation%20applied%20by%20level%20mover%20and%20starfighter.png)
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20applied%20complete%20analysis.png)
 * As with motion and rotation, starfighter publishes changes to its position as events, and the active objects interested in these changes (for acceleration, it is the level mover) will subscribe.
 * The position changed event will be enriched by acceleration related information, so subscribers can carry on their task in a straight-forward manner.
 
 ### During acc/deceleration
-![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Applying%20acceleration.png)
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20applied%20over%20time.png)
 * In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate vector, which is part of the forward motion, is being applied at the beginning to a configurable extent by both. Only the non-acceleration part of the forward motion is being applied by the level mover as usual.
 * The division of accelerate portion applying (i.e. how much of the acceleration vector is applied by the starfighter and how much by the level mover) gradually shifts:
   * At acc/deceleration start (accelerometer is at max) it is determined by "initial starfighter to level mover ratio of acceleration" value. Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
   * At the end (accelerometer is at min) all acceleration motion is being applied by the level mover and none by the starfighter.
 
 ### During acceleration reset
+![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20reset%20applied%20over%20time.png)
 * The accelerate vector is gradually being diminished down, till at the end (starfighter reaches initial position) it is near zero.
   * NOTE: Emphasis on [...] "near" zero, because we need to ensure some motion for starfighter to fall back to its initial position. Thus, acceleration vector should not drop below 0.1f of its max value.
 * The accelerate vector diminishing speed and, with it, the speed at which starfighter will be back to its initial position, is determined by the "accelerate reset factor", which is relative to the "accelerate factor".
