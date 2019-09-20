@@ -81,6 +81,10 @@
   * Accelerometer = max: Starfighter part of acceleration component = acceleration component * "Initial starfighter to level mover ratio of acceleration".
   * Accelerometer = 0: Starfighter part of acceleration component = 0.
 * Applying starfighter's portion of the acceleration component by adding it to its local forward translation.
+* Firing position changed event and populating it with
+  * Previous position.
+  * Previous local position.
+  * TODO
 
 ### Level mover
 * Acceleration motion by level mover is being applied in level mover's handling of starfighter position changed event.
