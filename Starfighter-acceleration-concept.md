@@ -69,10 +69,13 @@
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 # Applying acceleration motion by starfighter and levelmover
-## For acc/Deceleration
+## For Acc/deceleration
 ### Starfighter
-* Acceleration motion by starfighter is being applied in starfighter's motion phase.
-* Acceleration motion is applied to local forward translation only.
+* Acc/deceleration motion by starfighter is being applied in starfighter's motion phase.
+* Acc/deceleration motion is applied to local forward translation only.
+* Differing direction depending on acceleration direction:
+  * For acceleration the accelerate portion is applied forward (local forward translation).
+  * For deceleration the accelerate portion is applied backward (negative local forward translation).
 * Getting the acceleration component of the forward translation vector by subtracting standard forward motion: forward translation vector - throttle.
 * Getting the portion of the acceleration component that is to be applied by starfighter. It gradually being Lerp-ed by accelerometer value from an initial value to being fully applied by level mover:
   * Accelerometer = max: Starfighter part of acceleration component = acceleration component * "Initial starfighter to level mover ratio of acceleration".
