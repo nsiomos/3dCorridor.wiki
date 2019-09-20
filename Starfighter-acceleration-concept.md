@@ -41,7 +41,7 @@
 * "Accelerate reset factor": Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 * "Initial starfighter to level mover ratio of acceleration": What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
 
-# Adding acc/deceleration to the translation vector
+# Applying acc/deceleration to the translation vector
 ## Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
 * Acceleration direction is determined by sign of the "accelerate key" axis:
@@ -55,7 +55,7 @@
   * Absolute "accelerate key" axis = 1: "forward translation scale factor" = "accelerate factor".
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
-## Acceleration Reset computation
+## Acceleration reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
 * Acceleration reset direction is determined by sign of starfighter's local position z value:
   * "local position z" value >= 0: acceleration reset direction is resetting acceleration.
@@ -68,3 +68,8 @@
   * Accelerometer = max / "accelerate reset factor": "forward translation scale factor" = 0.1f.
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
+# Applying acceleration motion by starfighter and levelmover
+## For acc/Deceleration
+* 
+
+## For acceceleration reset
