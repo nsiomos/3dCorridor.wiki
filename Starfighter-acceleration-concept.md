@@ -36,7 +36,7 @@
 * Since the starfighter actually needs to revert the motion done during acc/deceleration, it applies the starfighter portion of the acceleration in _backwards_ direction and the level mover compensates for that by applying starfighter portion of the acceleration twice in forward direction.
 
 # Definitions
-* "Acceleration state": Current acceleration state of the starfighter. One of "None", "Accelerating", "AccelerateReset".
+* "Acceleration state": Current acceleration state of the starfighter. One of "none", "accelerating", "accelerate reset".
 * "Accelerate factor": Scale of base speed (throttle) when acceleration is at max.
 * "Accelerate reset factor": Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 * "Initial starfighter to level mover ratio of acceleration": What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
@@ -71,13 +71,13 @@
 # Applying acceleration motion by starfighter and levelmover
 ## For Acc/deceleration
 ### Starfighter
-* Acc/deceleration motion by starfighter is being applied in starfighter's motion phase.
+* Acc/deceleration motion by starfighter is being applied in starfighter's motion phase if "acceleration state" is "accelerating".
 * Acc/deceleration motion is applied to local forward translation only.
 * Getting the acceleration component of the forward translation vector by excluding standard forward motion from it: forward translation vector - throttle.
 * Thus: differing sign depending on acceleration direction:
   * For acceleration the acceleration component is positive.
   * For deceleration the acceleration component is negative.
-* Getting the portion of the acceleration component that is to be applied by starfighter. It gradually being Lerp-ed by accelerometer value from an initial value to being fully applied by level mover:
+* Getting the portion of the acceleration component that is to be applied by starfighter. It is gradually being Lerp-ed by accelerometer value from an initial value to being fully applied by level mover:
   * Accelerometer = max: Starfighter part of acceleration component = acceleration component * "Initial starfighter to level mover ratio of acceleration".
   * Accelerometer = 0: Starfighter part of acceleration component = 0.
 * Applying starfighter's portion of the acceleration component by adding it to its local forward translation.
@@ -91,7 +91,26 @@
 ### Level mover
 * Acceleration motion by level mover is being applied in level mover's handling of starfighter position changed event.
 * Checking if starfighter's "acceleration state" is "accelerating".
-* Getting the part of the acceleration component that is to be applied by level mover. It is the "rest" of the accelerate component not applied by starfighter, i.e. from the values published by starfighter's position changed event:  level mover part of acceleration component = acceleration component of forward translate vector - starfighter part of acceleration component.
+* Getting the part of the acceleration component that is to be applied by level mover. It is the "rest" of the acceleration component not applied by starfighter, i.e. from the values published by starfighter's position changed event:  level mover part of acceleration component = acceleration component of forward translate vector - starfighter part of acceleration component.
 * Applying level mover part of acceleration by adding it to level mover's standard forward translation (throttle).
 
 ## For acceceleration reset
+### Starfighter
+* Acc/deceleration reset motion by starfighter is being applied in starfighter's motion phase if "acceleration state" is "acceleration reset".
+* Acceleration reset motion is applied to local forward translation only.
+* Getting the acceleration component of the forward translation vector by excluding standard forward motion from it: forward translation vector - throttle.
+* Thus: differing sign depending on acceleration direction:
+  * For acceleration the acceleration component is positive.
+  * For deceleration the acceleration component is negative.
+* Getting the portion of the acceleration component that is to be applied by starfighter. It is gradually being Lerp-ed by accelerometer value from being fully applied by level mover to being fully applied by starfighter in speed that is "accelerate reset factor" faster that acc/deceleration:
+  * Accelerometer = 0: Starfighter part of acceleration component = 0.
+  * Accelerometer = max / "accelerate reset factor": Starfighter part of acceleration component = acceleration component.
+* Applying starfighter's portion of the acceleration component "backwards" by subtracting it from its local forward translation. Thus gradually resetting starfighter's done during acc/deceleration in local space.
+* Firing position changed event and populating it with the same way as for acc/deceleration motion.
+
+### Level mover
+* Acceleration reset motion by level mover is being applied in level mover's handling of starfighter position changed event.
+* Checking if starfighter's "acceleration state" is "accelerate reset".
+* Getting the part of the acceleration component that is to be applied by level mover. It is the "rest" of the acceleration component not applied by starfighter, i.e. from the values published by starfighter's position changed event:  level mover part of acceleration component = acceleration component of forward translate vector - starfighter part of acceleration component.
+* Applying level mover part of acceleration reset by adding twice its amount to level mover's standard forward translation (throttle).
+
