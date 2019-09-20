@@ -24,7 +24,7 @@
 ![](https://media.githubusercontent.com/media/nsiomos/3dCorridor/master/Resources/wiki/images/Starfighter%20acceleration.drawio-Acceleration%20applied%20over%20time.png)
 * In standard forward motion, level mover applies the forward translation and starfighter applies the sideward translation. In acceleration, the accelerate vector, which is part of the forward motion, is being applied at the beginning to a configurable extent by both. Only the non-acceleration part of the forward motion is being applied by the level mover as usual.
 * The division of accelerate portion applying (i.e. how much of the acceleration vector is applied by the starfighter and how much by the level mover) gradually shifts:
-  * At acc/deceleration start (accelerometer is at max) it is determined by "initial starfighter to level mover ratio of acceleration" value. Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
+  * At acc/deceleration start (accelerometer is at max) it is determined by `initial starfighter to level mover ratio of acceleration` value. Should be around 0.5f or higher for both directions, accelerating and decelerating, to deliver a kick-start feeling to the player.
   * At the end (accelerometer is at min) all acceleration motion is being applied by the level mover and none by the starfighter.
 
 ### During acceleration reset
@@ -45,15 +45,15 @@
 ## Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
 * Acceleration direction is determined by sign of the "accelerate key" axis:
-  * "accelerate key" axis >= 0: acceleration direction is accelerating.
-  * "accelerate key" axis < 0: acceleration direction is decelerating.
+  * `accelerate key` axis >= 0: acceleration direction is accelerating.
+  * `accelerate key` axis < 0: acceleration direction is decelerating.
 * Differing computation depending on acceleration direction:
-  * For acceleration the "forward translation scale factor" is (at max) "accelerate factor".
-  * For deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
-* The accelerate key axis is interpreted as 0 being no and 1 being max acceleration. "Forward translation scale factor" is Lerp-ed by "accelerate key" axis: 
-  * Absolute "accelerate key" axis = 0: "forward translation scale factor" = 1.
-  * Absolute "accelerate key" axis = 1: "forward translation scale factor" = "accelerate factor".
-* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
+  * For acceleration the `forward translation scale factor` is (at max) `accelerate factor`.
+  * For deceleration the `forward translation scale factor` is (at max) inverted, 1 / `accelerate factor`.
+* The accelerate key axis is interpreted as 0 being no and 1 being max acceleration. `Forward translation scale factor` is Lerp-ed by `accelerate key` axis: 
+  * Absolute `accelerate key` axis = 0: `forward translation scale factor` = 1.
+  * Absolute `accelerate key` axis = 1: `forward translation scale factor` = `accelerate factor`.
+* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current `forward translation scale factor`. I.e. on a current `forward translation scale factor` of 2, the forward direction of the translation vector will be for acceleration: 2 * `throttle`, for deceleration 1/2 * `throttle`.
 
 ## Acceleration reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
