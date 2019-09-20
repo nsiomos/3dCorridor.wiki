@@ -44,18 +44,24 @@
 # Adding acc/deceleration to the translation vector
 ## Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
+* Acceleration direction is determined by sign of the "accelerate key" axis:
+  * "accelerate key" axis >= 0: acceleration direction is accelerating.
+  * "accelerate key" axis < 0: acceleration direction is decelerating.
 * Differing computation depending on acceleration direction:
   * For acceleration the "forward translation scale factor" is (at max) "accelerate factor".
   * For deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
 * The accelerate key axis is interpreted as 0 being no and 1 being max acceleration. "Forward translation scale factor" is Lerp-ed by "accelerate key" axis: 
-  * Absolute "accelerate key" axis 0 => "forward translation scale factor" = 1.
-  * Absolute "accelerate key" axis 1 => "forward translation scale factor" = "accelerate factor".
+  * Absolute "accelerate key" axis = 0: "forward translation scale factor" = 1.
+  * Absolute "accelerate key" axis = 1: "forward translation scale factor" = "accelerate factor".
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 ## Acceleration Reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
+* Acceleration direction is determined by sign of starfighter's local position z value:
+  * "local position z" value >= 0: acceleration direction is accelerating.
+  * "local position z" value < 0: acceleration direction is decelerating.
 * "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration.
-  * Accelerometer 0 => "forward translation scale factor" = "accelerate factor".
-  * Accelerometer max / "accelerate reset factor" => "forward translation scale factor" = 0.1f.
+  * Accelerometer = 0: "forward translation scale factor" = "accelerate factor".
+  * Accelerometer = max / "accelerate reset factor": "forward translation scale factor" = 0.1f.
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
