@@ -57,28 +57,28 @@
 
 ## Acceleration reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
-* Acceleration reset direction is determined by sign of starfighter's local position z value:
-  * "local position z" value >= 0: acceleration reset direction is resetting acceleration.
-  * "local position z" value < 0: acceleration reset direction is resetting deceleration.
+* Acceleration reset direction is determined by sign of starfighter's `local position z` value:
+  * `local position z` value >= 0: acceleration reset direction is resetting acceleration.
+  * `local position z` value < 0: acceleration reset direction is resetting deceleration.
 * Differing computation depending on acceleration reset direction:
-  * For resetting acceleration the "forward translation scale factor" is (at max) "accelerate factor".
-  * For resetting deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
-* "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration:
-  * Accelerometer = 0: "forward translation scale factor" = "accelerate factor".
-  * Accelerometer = max / "accelerate reset factor": "forward translation scale factor" = 0.1f.
-* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
+  * For resetting acceleration the `forward translation scale factor` is (at max) `accelerate factor`.
+  * For resetting deceleration the `forward translation scale factor` is (at max) inverted, 1 / `accelerate factor`.
+* `Forward translation scale factor` is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is `accelerate reset factor` faster that acc/deceleration:
+  * Accelerometer = 0: `forward translation scale factor` = `accelerate factor`.
+  * Accelerometer = max / `accelerate reset factor`: `forward translation scale factor` = 0.1f.
+* As with acc/deceleration, the forward direction of the translation vector (which is by default scaled by `throttle`) is scaled by current `forward translation scale factor`. I.e. on a current `forward translation scale factor` of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 # Applying acceleration motion by starfighter and levelmover
 ## For Acc/deceleration
 ### Starfighter
-* Acc/deceleration motion by starfighter is being applied in starfighter's motion phase if "acceleration state" is "accelerating".
+* Acc/deceleration motion by starfighter is being applied in starfighter's motion phase if `acceleration state` is `accelerating`.
 * Acc/deceleration motion is applied to local forward translation only.
-* Getting the acceleration component of the forward translation vector by excluding standard forward motion from it: forward translation vector - throttle.
+* Getting the acceleration component of the forward translation vector by excluding standard forward motion from it: forward translation vector - `throttle`.
 * Thus: differing sign depending on acceleration direction:
   * For acceleration the acceleration component is positive.
   * For deceleration the acceleration component is negative.
 * Getting the portion of the acceleration component that is to be applied by starfighter. It is gradually being Lerp-ed by accelerometer value from an initial value to being fully applied by level mover:
-  * Accelerometer = max: Starfighter part of acceleration component = acceleration component * "Initial starfighter to level mover ratio of acceleration".
+  * Accelerometer = max: Starfighter part of acceleration component = acceleration component * i`nitial starfighter to level mover ratio of acceleration`.
   * Accelerometer = 0: Starfighter part of acceleration component = 0.
 * Applying starfighter's portion of the acceleration component by adding it to its local forward translation.
 * Firing position changed event and populating it with
@@ -90,13 +90,13 @@
 
 ### Level mover
 * Acceleration motion by level mover is being applied in level mover's handling of starfighter position changed event.
-* Checking if starfighter's "acceleration state" is "accelerating".
+* Checking if starfighter's `acceleration state` is `accelerating`.
 * Getting the part of the acceleration component that is to be applied by level mover. It is the "rest" of the acceleration component not applied by starfighter, i.e. from the values published by starfighter's position changed event:  level mover part of acceleration component = acceleration component of forward translate vector - starfighter part of acceleration component.
 * Applying level mover part of acceleration by adding it to level mover's standard forward translation (throttle).
 
 ## For acceceleration reset
 ### Starfighter
-* Acc/deceleration reset motion by starfighter is being applied in starfighter's motion phase if "acceleration state" is "acceleration reset".
+* Acc/deceleration reset motion by starfighter is being applied in starfighter's motion phase if `acceleration state` is `acceleration reset`.
 * Acceleration reset motion is applied to local forward translation only.
 * Getting the acceleration component of the forward translation vector by excluding standard forward motion from it: forward translation vector - throttle.
 * Thus: differing sign depending on acceleration direction:
