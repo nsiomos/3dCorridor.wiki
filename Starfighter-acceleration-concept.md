@@ -41,19 +41,21 @@
 * "Accelerate reset factor": Scale of the accelerate factor representing how much faster the reset to base position happens compared to the acceleration. 
 * "Initial starfighter to level mover ratio of acceleration": What portion of the acceleration portion of the forward translation is being done by the starfighter at the beginning of the acc/deceleration. (1 - this value is being applied by the level mover).
 
-# Acc/Deceleration computation
+# Adding acc/deceleration to the translation vector
+## Acc/Deceleration computation
 * Acc/Deceleration computation happens the translate vector computation phase of the starfighter motion logic.
 * Differing computation depending on acceleration direction:
-  * For acceleration the current acceleration factor is accelerate factor.
-  * For deceleration the current acceleration factor is inverted, 1 / accelerate factor.
-* The accelerate key axis is interpreted as 0 being no and 1 being max acceleration.
-  * Current accelerate factor is Lerp-ed by accelerate key axis: 0 => accelerate factor = 1, 1 => accelerate factor = max.
-* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current acceleration factor. I.e. on a current acceleration factor of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
+  * For acceleration the "forward translation scale factor" is (at max) "accelerate factor".
+  * For deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
+* The accelerate key axis is interpreted as 0 being no and 1 being max acceleration. "Forward translation scale factor" is Lerp-ed by "accelerate key" axis: 
+  * Absolute "accelerate key" axis 0 => "forward translation scale factor" = 1.
+  * Absolute "accelerate key" axis 1 => "forward translation scale factor" = "accelerate factor".
+* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
-# Acceleration Reset computation
+## Acceleration Reset computation
 * Acceleration reset computation happens the translate vector computation phase of the starfighter motion logic.
-* 
+* "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration.
+  * Accelerometer 0 => "forward translation scale factor" = "accelerate factor".
+  * Accelerometer max / "accelerate reset factor" => "forward translation scale factor" = 0.1f.
+* The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
-# Applying acceleration to / on top of the standard motion
-* Acc/Deceleration as well as acceleration reset are being applied by scaling the translate vector.
-* 
