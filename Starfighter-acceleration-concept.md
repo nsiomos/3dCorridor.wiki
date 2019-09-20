@@ -63,13 +63,24 @@
 * Differing computation depending on acceleration reset direction:
   * For resetting acceleration the "forward translation scale factor" is (at max) "accelerate factor".
   * For resetting deceleration the "forward translation scale factor" is (at max) inverted, 1 / "accelerate factor".
-* "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration.
+* "Forward translation scale factor" is gradually being Lerp-ed by accelerometer value down to 0.1f in speed that is "accelerate reset factor" faster that acc/deceleration:
   * Accelerometer = 0: "forward translation scale factor" = "accelerate factor".
   * Accelerometer = max / "accelerate reset factor": "forward translation scale factor" = 0.1f.
 * The forward direction of the translation vector (which is by default scaled by throttle) is scaled by current "forward translation scale factor". I.e. on a current "forward translation scale factor" of 2, the forward direction of the translation vector will be for acceleration: 2 * throttle, for deceleration 1/2 * throttle.
 
 # Applying acceleration motion by starfighter and levelmover
 ## For acc/Deceleration
-* 
+### Starfighter
+* Acceleration motion by starfighter is being applied in starfighter's motion phase.
+* Getting the acceleration component of the forward translation vector by subtracting standard forward motion: forward translation vector - throttle.
+* Getting the portion of the acceleration component that is to be applied by starfighter. It gradually being Lerp-ed by accelerometer value from an initial value to being fully applied by level mover:
+  * Accelerometer = max: Starfighter part of acceleration component = acceleration component * "Initial starfighter to level mover ratio of acceleration".
+  * Accelerometer = 0: Starfighter part of acceleration component = 0.
+
+### Level mover
+* Acceleration motion by level mover is being applied in level mover's handling of starfighter position changed event.
+* Checking if starfighter's "acceleration state" is "accelerating".
+* Getting the portion of the acceleration component that is to be applied by level mover. It is published by starfighter in its position changed event.
+* Applying level mover portion of acceleration by adding it to level mover's standard forward translation (throttle).
 
 ## For acceceleration reset
